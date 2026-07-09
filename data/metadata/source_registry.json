@@ -1,0 +1,44 @@
+{
+  "sources": [
+    {
+      "id": "SRC-001",
+      "name": "Beinecke Rare Book & Manuscript Library - Voynich Manuscript highlight",
+      "url": "https://beinecke.library.yale.edu/collections/highlights/voynich-manuscript",
+      "type": "institutional overview",
+      "owner_or_maintainer": "Yale University, Beinecke Rare Book & Manuscript Library",
+      "status": "lead",
+      "accessed": null,
+      "notes": "Use for institutional overview, sections, provenance summary, and links to catalog/images."
+    },
+    {
+      "id": "SRC-002",
+      "name": "Yale Digital Collections catalog/images for MS 408",
+      "url": "https://collections.library.yale.edu/catalog/2002046",
+      "type": "primary image/catalog source",
+      "owner_or_maintainer": "Yale University Library",
+      "status": "lead",
+      "accessed": null,
+      "notes": "Primary image acquisition target. Verify access, image URLs, metadata, license/terms, and checksums before analysis."
+    },
+    {
+      "id": "SRC-003",
+      "name": "Voynich.nu",
+      "url": "https://www.voynich.nu/",
+      "type": "research reference / secondary",
+      "owner_or_maintainer": "Ren\u00e9 Zandbergen",
+      "status": "lead",
+      "accessed": null,
+      "notes": "Useful for history, references, transcription information, and manuscript structure. Treat as expert secondary source, not primary manuscript evidence."
+    },
+    {
+      "id": "SRC-004",
+      "name": "EVA / transcription source placeholder",
+      "url": "",
+      "type": "transcription",
+      "owner_or_maintainer": "",
+      "status": "placeholder",
+      "accessed": null,
+      "notes": "Fill with a specific transcription source and version before use."
+    }
+  ]
+}

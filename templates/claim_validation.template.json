@@ -1,0 +1,17 @@
+{
+  "claim_id": "CLM-001",
+  "claim": "",
+  "claim_level": 0,
+  "scope": "",
+  "supporting_observation_ids": [],
+  "supporting_experiment_ids": [],
+  "contradicting_evidence": [],
+  "controls": [],
+  "held_out_validation": "",
+  "assumptions": [],
+  "limitations": [],
+  "reviewer_notes": "",
+  "decision": "blocked pending validation",
+  "created_at": "",
+  "updated_at": ""
+}

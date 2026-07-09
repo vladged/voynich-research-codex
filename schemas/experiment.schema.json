@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "experiment_id",
+    "research_question",
+    "method",
+    "controls"
+  ],
+  "properties": {
+    "experiment_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "research_question": {
+      "type": "string"
+    },
+    "hypothesis_id": {
+      "type": "string"
+    },
+    "input_sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "preprocessing": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "method": {
+      "type": "string"
+    },
+    "parameters": {
+      "type": "object"
+    },
+    "controls": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "result_summary": {
+      "type": "string"
+    },
+    "limitations": {
+      "type": "string"
+    },
+    "decision": {
+      "type": "string"
+    }
+  }
+}

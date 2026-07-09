@@ -1,0 +1,17 @@
+{
+  "hypotheses": [
+    {
+      "id": "HYP-001",
+      "component": "",
+      "candidate": "",
+      "supporting_observation_ids": [],
+      "contradicting_observation_ids": [],
+      "assumptions": [],
+      "confidence": 0.0,
+      "falsification_test": "",
+      "status": "active",
+      "created_at": "",
+      "updated_at": ""
+    }
+  ]
+}
