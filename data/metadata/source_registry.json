@@ -32,13 +32,33 @@
     },
     {
       "id": "SRC-004",
-      "name": "EVA / transcription source placeholder",
-      "url": "",
+      "name": "ZL transliteration file, updated from EVMT project",
+      "url": "https://voynich.nu/transcr.html",
       "type": "transcription",
-      "owner_or_maintainer": "",
-      "status": "placeholder",
-      "accessed": null,
-      "notes": "Fill with a specific transcription source and version before use."
+      "owner_or_maintainer": "René Zandbergen / EVMT contributors (attribution to verify from distribution metadata)",
+      "status": "local snapshot; upstream provenance pending verification",
+      "accessed": "2026-07-11",
+      "version": "3b of 13/05/2025",
+      "local_path": "data/raw/ZL3b-n.txt",
+      "checksum_sha256": "25920f0ff8f103f5a944f75533a0008e8e5458a1ac978669b3c9535a794af470",
+      "coverage": "IVTFF page metadata and transcription lines",
+      "known_limitations": "Local file was present before this pilot. Download URL, license, maintainer attribution, and upstream checksum have not yet been independently verified. Page variables are imported analytical labels, not manuscript facts.",
+      "notes": "Used only for provisional EXP-001 page variables and reproducible local parsing."
+    },
+    {
+      "id": "SRC-005",
+      "name": "vladged/voynich-lab-starter",
+      "url": "https://github.com/vladged/voynich-lab-starter",
+      "type": "code repository",
+      "owner_or_maintainer": "Vlad Gedgafov",
+      "status": "inspected",
+      "accessed": "2026-07-11",
+      "version": "git commit a75d45fe10615f0da447b1099f1b4b3c8a7e8c1b",
+      "license_or_usage_note": "MIT License; copyright 2026 Vlad Gedgafov",
+      "coverage": "IVTFF parser, corpus model, descriptive analysis, CLI, MCP server, visual annotations, crib/candidate scoring, packaging, and tests",
+      "authority": "analytical",
+      "known_limitations": "Upstream crib scoring and related tests encode candidate-meaning ranking and are not acceptable as semantic validation in this project.",
+      "notes": "Inspected read-only as the migration source. Existing src/voynich_research modules are content-equivalent copies of representative upstream core modules; reuse should focus on packaging and selected non-semantic tests."
     }
   ]
 }

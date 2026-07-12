@@ -1,0 +1,27 @@
+{
+  "experiment_id": "EXP-001",
+  "created": "2026-07-11",
+  "inputs": [
+    {
+      "source_id": "SRC-004",
+      "path": "data/raw/ZL3b-n.txt",
+      "embedded_name": "ZL transliteration file, updated from EVMT project",
+      "version": "3b of 13/05/2025",
+      "sha256": "25920f0ff8f103f5a944f75533a0008e8e5458a1ac978669b3c9535a794af470",
+      "usage": "Provisional IVTFF page variables only",
+      "limitation": "Upstream URL, license, attribution, and checksum not independently verified"
+    },
+    {
+      "source_id": "SRC-002",
+      "url": "https://collections.library.yale.edu/catalog/2002046",
+      "usage": "Unopened image locator lead only",
+      "limitation": "No image or IIIF manifest was downloaded or inspected in this pilot"
+    }
+  ],
+  "parser": {
+    "version": "0.1.0",
+    "encoding": "utf-8-sig",
+    "alternative_strategy": "first",
+    "strict": false
+  }
+}

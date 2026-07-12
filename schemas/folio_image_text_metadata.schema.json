@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "folio_image_text_metadata.schema.json",
+  "title": "Proposed folio-level image/text metadata",
+  "description": "Planning schema for source-linked, non-semantic folio annotations. Controlled vocabularies should be added only after source comparison.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "folio",
+    "side",
+    "image_source",
+    "transcription_source",
+    "currier_language",
+    "hand",
+    "quire",
+    "section",
+    "illustration_class",
+    "object_types",
+    "text_regions",
+    "uncertainty"
+  ],
+  "properties": {
+    "folio": {"type": "string", "minLength": 1, "description": "Canonical leaf identifier without silently resolving uncertain foliation."},
+    "side": {"type": "string", "enum": ["recto", "verso", "unknown"]},
+    "image_source": {"$ref": "#/$defs/sourceReference"},
+    "transcription_source": {"$ref": "#/$defs/sourceReference"},
+    "currier_language": {"$ref": "#/$defs/attributedValue"},
+    "hand": {"$ref": "#/$defs/attributedValue"},
+    "quire": {"$ref": "#/$defs/attributedValue"},
+    "section": {"$ref": "#/$defs/attributedValue"},
+    "illustration_class": {
+      "allOf": [{"$ref": "#/$defs/attributedValue"}],
+      "description": "Broad source-attributed class only; never a plant or object identification."
+    },
+    "object_types": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/annotatedObject"}
+    },
+    "text_regions": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/textRegion"}
+    },
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["image_source", "folio_identity", "transcription", "currier_language", "hand", "quire", "section", "illustration_class", "object_types", "text_regions"],
+      "properties": {
+        "image_source": {"$ref": "#/$defs/uncertaintyEntry"},
+        "folio_identity": {"$ref": "#/$defs/uncertaintyEntry"},
+        "transcription": {"$ref": "#/$defs/uncertaintyEntry"},
+        "currier_language": {"$ref": "#/$defs/uncertaintyEntry"},
+        "hand": {"$ref": "#/$defs/uncertaintyEntry"},
+        "quire": {"$ref": "#/$defs/uncertaintyEntry"},
+        "section": {"$ref": "#/$defs/uncertaintyEntry"},
+        "illustration_class": {"$ref": "#/$defs/uncertaintyEntry"},
+        "object_types": {"$ref": "#/$defs/uncertaintyEntry"},
+        "text_regions": {"$ref": "#/$defs/uncertaintyEntry"}
+      }
+    }
+  },
+  "$defs": {
+    "sourceReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "version", "locator"],
+      "properties": {
+        "source_id": {"type": "string", "minLength": 1},
+        "version": {"type": ["string", "null"]},
+        "locator": {"type": "string", "minLength": 1},
+        "checksum": {"type": ["string", "null"]}
+      }
+    },
+    "attributedValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "source_id"],
+      "properties": {
+        "value": {"type": ["string", "null"]},
+        "source_id": {"type": ["string", "null"]},
+        "notes": {"type": "string"}
+      }
+    },
+    "bbox": {
+      "type": "array",
+      "prefixItems": [{"type": "number", "minimum": 0, "maximum": 1}, {"type": "number", "minimum": 0, "maximum": 1}, {"type": "number", "minimum": 0, "maximum": 1}, {"type": "number", "minimum": 0, "maximum": 1}],
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "Normalized [x0,y0,x1,y1]; validator must additionally enforce x0<x1 and y0<y1."
+    },
+    "annotatedObject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["object_id", "type", "bbox", "source_id"],
+      "properties": {
+        "object_id": {"type": "string", "minLength": 1},
+        "type": {"type": "string", "minLength": 1, "description": "Descriptive class, not an identification (for example: plant-like illustration)."},
+        "bbox": {"$ref": "#/$defs/bbox"},
+        "source_id": {"type": "string", "minLength": 1},
+        "notes": {"type": "string"}
+      }
+    },
+    "textRegion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["region_id", "type", "bbox", "loci"],
+      "properties": {
+        "region_id": {"type": "string", "minLength": 1},
+        "type": {"type": "string", "minLength": 1},
+        "bbox": {"$ref": "#/$defs/bbox"},
+        "loci": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "nearest_object_id": {"type": ["string", "null"]},
+        "alignment_status": {"type": "string", "enum": ["unreviewed", "aligned", "ambiguous", "conflict", "missing"]}
+      }
+    },
+    "uncertaintyEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["confidence", "basis"],
+      "properties": {
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "basis": {"type": "string", "minLength": 1},
+        "alternatives": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

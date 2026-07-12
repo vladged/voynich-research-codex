@@ -27,6 +27,13 @@ from .cribs import (
     list_cribs as list_crib_registry,
 )
 from .provenance import ivtff_provenance
+from .folio_image_metadata import (
+    analyze_folio_image_metadata,
+    create_csv_template,
+    load_folio_image_metadata,
+    shuffled_labels_within_section,
+    validate_folio_image_metadata,
+)
 from .settings import corpus_path
 from .visual_annotations import (
     VisualAnnotationValidationError,
@@ -41,6 +48,7 @@ app = typer.Typer(
 )
 crib_app = typer.Typer(no_args_is_help=True, help="Validate and evaluate crib hypotheses.")
 visual_app = typer.Typer(no_args_is_help=True, help="Validate human-reviewed visual annotations.")
+folio_metadata_app = typer.Typer(no_args_is_help=True, help="Create, validate, and analyze folio image metadata.")
 
 DEFAULT_CRIB_DIR = Path("hypotheses/cribs")
 DEFAULT_VISUAL_ANNOTATION_DIR = Path("data/annotations/visual")
@@ -266,8 +274,51 @@ def visual_validate(annotation_path: Path) -> None:
         raise typer.Exit(1)
 
 
+@folio_metadata_app.command("create-template")
+def folio_metadata_create_template(output: Path, overwrite: bool = False) -> None:
+    try:
+        created = create_csv_template(output, overwrite=overwrite)
+    except (OSError, ValueError) as exc:
+        _print({"created": False, "errors": [str(exc)]})
+        raise typer.Exit(1) from exc
+    _print({"created": True, "path": str(created)})
+
+
+@folio_metadata_app.command("validate")
+def folio_metadata_validate(metadata_path: Path, schema_path: Path = Path("schemas/folio_image_metadata.schema.json")) -> None:
+    result = validate_folio_image_metadata(metadata_path, schema_path)
+    _print(result)
+    if not result["valid"]:
+        raise typer.Exit(1)
+
+
+@folio_metadata_app.command("analyze")
+def folio_metadata_analyze(
+    metadata_path: Path,
+    output: Path | None = None,
+    controls_output: Path | None = None,
+    permutations: Annotated[int, typer.Option(min=1, max=100000)] = 1000,
+    seed: int = 20260711,
+) -> None:
+    validation = validate_folio_image_metadata(metadata_path)
+    if not validation["valid"]:
+        _print(validation)
+        raise typer.Exit(1)
+    records = load_folio_image_metadata(metadata_path)
+    result = analyze_folio_image_metadata(records)
+    controls = shuffled_labels_within_section(records, permutations=permutations, seed=seed)
+    if output:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if controls_output:
+        controls_output.parent.mkdir(parents=True, exist_ok=True)
+        controls_output.write_text(json.dumps(controls, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    _print({"analysis": result, "controls": controls, "output": str(output) if output else None, "controls_output": str(controls_output) if controls_output else None})
+
+
 app.add_typer(crib_app, name="crib")
 app.add_typer(visual_app, name="visual")
+app.add_typer(folio_metadata_app, name="folio-metadata")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,89 @@
+{
+  "status": "control_plan_and_deterministic_shuffle_check",
+  "seed": 20260711,
+  "requested_permutations": 1000,
+  "permutable_sections": {
+    "herbal": 4,
+    "marginal_stars": 2,
+    "text_only": 2
+  },
+  "nonpermutable_sections": {
+    "biological": 1,
+    "cosmological": 1,
+    "pharmaceutical": 2
+  },
+  "example_label_vectors": [
+    [
+      "A",
+      "B",
+      "B",
+      "B",
+      "A",
+      "A",
+      "A",
+      "B",
+      "B",
+      "B",
+      "A",
+      "A"
+    ],
+    [
+      "A",
+      "A",
+      "B",
+      "B",
+      "A",
+      "A",
+      "A",
+      "B",
+      "B",
+      "B",
+      "B",
+      "A"
+    ],
+    [
+      "B",
+      "B",
+      "B",
+      "B",
+      "A",
+      "A",
+      "A",
+      "A",
+      "B",
+      "B",
+      "A",
+      "A"
+    ],
+    [
+      "B",
+      "A",
+      "A",
+      "B",
+      "A",
+      "A",
+      "B",
+      "A",
+      "B",
+      "B",
+      "B",
+      "A"
+    ],
+    [
+      "B",
+      "B",
+      "A",
+      "B",
+      "A",
+      "A",
+      "B",
+      "A",
+      "B",
+      "B",
+      "A",
+      "A"
+    ]
+  ],
+  "next_statistic": "Predeclare an association statistic after the full folio universe is assembled; compare it with this within-section null distribution.",
+  "limitation": "The 12-record purposive pilot may have few or no sections containing both A and B; in that case the shuffled control is structurally uninformative."
+}

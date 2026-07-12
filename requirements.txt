@@ -3,3 +3,6 @@ numpy
 scikit-learn
 matplotlib
 jsonschema
+mcp[cli]>=1.27,<2
+typer>=0.16,<1
+PyYAML>=6,<7

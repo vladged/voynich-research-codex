@@ -1,0 +1,83 @@
+{
+  "status": "provisional_observations_only",
+  "record_count": 12,
+  "limitations": [
+    "Currier, section, hand, quire, and illustration labels may be imported from an unverified transcription source.",
+    "The pilot is purposive and is not representative of the manuscript.",
+    "Cross-tabs are counts, not evidence of meaning, causation, language identity, or object identification."
+  ],
+  "cross_tabs": {
+    "currier_language_x_has_image": {
+      "A": {
+        "False": 1,
+        "True": 5
+      },
+      "B": {
+        "False": 1,
+        "True": 5
+      }
+    },
+    "currier_language_x_section": {
+      "A": {
+        "biological": 0,
+        "cosmological": 0,
+        "herbal": 2,
+        "marginal_stars": 1,
+        "pharmaceutical": 2,
+        "text_only": 1
+      },
+      "B": {
+        "biological": 1,
+        "cosmological": 1,
+        "herbal": 2,
+        "marginal_stars": 1,
+        "pharmaceutical": 0,
+        "text_only": 1
+      }
+    },
+    "currier_language_x_illustration_class": {
+      "A": {
+        "circular_diagram": 0,
+        "container_like": 2,
+        "human_figure_like": 0,
+        "marginal_star_like": 1,
+        "none": 1,
+        "plant_like": 2
+      },
+      "B": {
+        "circular_diagram": 1,
+        "container_like": 0,
+        "human_figure_like": 1,
+        "marginal_star_like": 1,
+        "none": 1,
+        "plant_like": 2
+      }
+    },
+    "currier_language_x_object_types": {
+      "A": {
+        "unavailable": 6
+      },
+      "B": {
+        "unavailable": 6
+      }
+    },
+    "currier_language_x_counts": {
+      "label_count": {
+        "A": {
+          "unavailable": 6
+        },
+        "B": {
+          "unavailable": 6
+        }
+      },
+      "running_text_count": {
+        "A": {
+          "unavailable": 6
+        },
+        "B": {
+          "unavailable": 6
+        }
+      }
+    }
+  }
+}

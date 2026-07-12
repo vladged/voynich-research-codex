@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "folio_image_metadata.schema.json",
+  "title": "Folio image metadata",
+  "description": "Folio-side descriptive image metadata. Labels are source-attributed classifications, not semantic identifications.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "folio", "side", "section", "currier_language", "hand", "quire",
+    "image_source", "transcription_source", "has_image", "illustration_class",
+    "object_types", "text_region_count", "label_count", "running_text_count",
+    "annotation_status", "uncertainty", "notes"
+  ],
+  "properties": {
+    "folio": {"type": "string", "minLength": 1},
+    "side": {"type": "string", "enum": ["recto", "verso", "unknown"]},
+    "section": {"$ref": "#/$defs/attributedLabel"},
+    "currier_language": {"$ref": "#/$defs/attributedLabel"},
+    "hand": {"$ref": "#/$defs/attributedLabel"},
+    "quire": {"$ref": "#/$defs/attributedLabel"},
+    "image_source": {"$ref": "#/$defs/sourceReference"},
+    "transcription_source": {"$ref": "#/$defs/sourceReference"},
+    "has_image": {"type": ["boolean", "null"], "description": "Null means not yet reviewed."},
+    "illustration_class": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true,
+      "description": "Broad descriptive classes only, such as plant_like, circular_diagram, human_figure, container_like, or other."
+    },
+    "object_types": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true,
+      "description": "Visible form categories, not species or semantic identifications."
+    },
+    "text_region_count": {"type": ["integer", "null"], "minimum": 0},
+    "label_count": {"type": ["integer", "null"], "minimum": 0},
+    "running_text_count": {"type": ["integer", "null"], "minimum": 0},
+    "annotation_status": {"type": "string", "enum": ["unreviewed", "in_progress", "reviewed", "conflict", "blocked"]},
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["folio_identity", "image_source", "transcription_source", "section", "currier_language", "hand", "quire", "illustration_class", "object_types", "text_regions"],
+      "properties": {
+        "folio_identity": {"$ref": "#/$defs/uncertaintyEntry"},
+        "image_source": {"$ref": "#/$defs/uncertaintyEntry"},
+        "transcription_source": {"$ref": "#/$defs/uncertaintyEntry"},
+        "section": {"$ref": "#/$defs/uncertaintyEntry"},
+        "currier_language": {"$ref": "#/$defs/uncertaintyEntry"},
+        "hand": {"$ref": "#/$defs/uncertaintyEntry"},
+        "quire": {"$ref": "#/$defs/uncertaintyEntry"},
+        "illustration_class": {"$ref": "#/$defs/uncertaintyEntry"},
+        "object_types": {"$ref": "#/$defs/uncertaintyEntry"},
+        "text_regions": {"$ref": "#/$defs/uncertaintyEntry"}
+      }
+    },
+    "notes": {"type": "string"}
+  },
+  "$defs": {
+    "sourceReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "locator", "version"],
+      "properties": {
+        "source_id": {"type": "string", "minLength": 1},
+        "locator": {"type": "string", "minLength": 1},
+        "version": {"type": ["string", "null"]},
+        "checksum": {"type": ["string", "null"]}
+      }
+    },
+    "attributedLabel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "source_id"],
+      "properties": {
+        "value": {"type": ["string", "null"]},
+        "source_id": {"type": ["string", "null"]},
+        "notes": {"type": "string"}
+      }
+    },
+    "uncertaintyEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["confidence", "basis"],
+      "properties": {
+        "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "basis": {"type": "string"},
+        "alternatives": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}
