@@ -1,0 +1,35 @@
+{
+  "claim_id": "CLM-EXP001B-001",
+  "created_date": "2026-07-12",
+  "exact_claim": "Reviewed EXP-001B visual annotations support a descriptive comparison between imported Currier A and B groups within matched sections.",
+  "claim_level": 1,
+  "scope": "The 26-folio-side purposive EXP-001B queue only; imported section and Currier labels from SRC-004.",
+  "supporting_observations": [
+    "The annotation CSV is structurally valid and contains 26 queued rows.",
+    "The annotation CSV contains zero rows marked reviewed."
+  ],
+  "supporting_experiments": ["EXP-001B validation and attempted descriptive join recorded in experiments/EXP-001B/descriptive_analysis.json"],
+  "contradicting_evidence": ["There are no reviewed visual annotations, so the proposed descriptive comparison has no observed values."],
+  "controls_baselines": "Within-section shuffled-label controls were not run because no section contains reviewed A and B rows.",
+  "held_out_validation": null,
+  "assumptions": [
+    "Imported SRC-004 section, Currier, hand, and quire values are sampling metadata and are not independently verified.",
+    "Only annotation rows explicitly marked reviewed may support visual descriptions."
+  ],
+  "limitations": [
+    "Reviewed sample size is zero.",
+    "No descriptive visual table has observed entries.",
+    "No control statistic or p-value exists.",
+    "The local image PDF is an unregistered local derivative."
+  ],
+  "adversarial_review": {
+    "weakest_assumption": "That a prepared annotation queue can be analyzed before exact-image reviews exist; it cannot.",
+    "falsification": "The claim remains unsupported unless valid reviewed annotations yield auditable descriptive counts.",
+    "transcription_or_preprocessing_dependence": "Group and section strata depend on one imported IVTFF source; visual fields would depend on the declared rubric.",
+    "shuffled_baseline": "Not eligible with zero reviewed rows.",
+    "alternative_explanation": "Any apparent group structure currently comes entirely from purposive sampling metadata, not visual observations."
+  },
+  "reviewer_notes": "Claim gate stopped at required supporting observations and controls. The only accepted statement is the Level 0 dataset-state observation that zero rows are reviewed.",
+  "decision": "blocked pending validation",
+  "reopen_condition": "Complete and validate exact-image reviews, obtain reviewed A and B rows within at least one shared section, rerun descriptive analysis, and preregister adequacy criteria before any inferential test."
+}

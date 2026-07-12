@@ -22,6 +22,18 @@ Register all manuscript images, transcriptions, metadata tables, papers, and cod
 
 ## Inspected code sources
 
+## SRC-006 — local PDF derivative
+
+- Local path: `data/raw/Voinich_Manuscript.pdf`
+- Status: `unregistered_local_derivative`
+- Type: manuscript image PDF derivative; origin unknown
+- Size: 118,428,581 bytes; 214 pages
+- SHA-256: `b90d18f2ea08427e1a6fb10b0eec571786e2e44914c5be8cb9f93efec9f14abc`
+- Origin URL, acquisition date, owner/maintainer, version, and derivative chain: unknown
+- License/usage: unknown; do not redistribute or infer permission from local possession
+- Use decision: bounded local rendering for explicitly selected EXP-001B folios only
+- Limitation: this registration does not establish equivalence to Yale's current primary images and must not be cited as Yale provenance
+
 ## SRC-005 — `vladged/voynich-lab-starter`
 
 - URL: https://github.com/vladged/voynich-lab-starter

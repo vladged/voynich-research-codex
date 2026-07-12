@@ -1,0 +1,71 @@
+{
+  "status": "blocked_no_reviewed_rows",
+  "claim_level": "Level 0",
+  "validation": {
+    "valid": true,
+    "record_count": 26,
+    "reviewed_count": 0,
+    "errors": []
+  },
+  "join": {
+    "reviewed_annotation_rows": 0,
+    "joined_rows": 0,
+    "missing_metadata": []
+  },
+  "limitations": [
+    "Section, Currier, hand, and quire are imported SRC-004 metadata, not independently verified facts.",
+    "Only rows explicitly marked reviewed are included.",
+    "Counts are descriptive and cannot identify objects, meanings, languages, origins, or functions.",
+    "No p-value is computed at this stage."
+  ],
+  "tables": {
+    "section_x_currier_x_reviewed_illustration_class": {},
+    "section_x_currier_x_object_types": {},
+    "herbal_A_vs_B": {
+      "A": {
+        "reviewed_folios": 0,
+        "visual_class_counts": {},
+        "label_count": {
+          "n": 0,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null
+        },
+        "running_text_count": {
+          "n": 0,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null
+        }
+      },
+      "B": {
+        "reviewed_folios": 0,
+        "visual_class_counts": {},
+        "label_count": {
+          "n": 0,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null
+        },
+        "running_text_count": {
+          "n": 0,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "median": null
+        }
+      }
+    },
+    "hand_x_currier_x_visual_class": {}
+  },
+  "within_section_shuffled_label_controls": {
+    "seed": 20260712,
+    "requested_permutations": 1000,
+    "eligible_sections": [],
+    "sections": {},
+    "status": "not_run_no_section_has_reviewed_A_and_B_rows"
+  }
+}
