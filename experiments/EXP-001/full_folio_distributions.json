@@ -1,0 +1,178 @@
+{
+  "status": "level_1_descriptive_source_metadata_counts",
+  "experiment_id": "EXP-001",
+  "generated_date": "2026-07-12",
+  "record_count": 227,
+  "limitations": [
+    "Section, Currier language, hand, and quire labels are imported from SRC-004 and are not independently verified.",
+    "The local PDF/render derivative chain is unregistered and exact Yale image locators are unverified.",
+    "has_image is null and image classes are empty because the full table has not received image review.",
+    "Counts describe source metadata coverage only and do not establish language identity, meaning, or illustration identity.",
+    "No significance test or inferential statistic was computed."
+  ],
+  "tables": {
+    "folio_count_by_section": {
+      "astronomical": 8,
+      "biological": 19,
+      "cosmological": 11,
+      "herbal": 129,
+      "marginal_stars": 25,
+      "pharmaceutical": 16,
+      "text_only": 7,
+      "zodiac": 12
+    },
+    "folio_count_by_currier_language": {
+      "A": 114,
+      "B": 83,
+      "unknown": 30
+    },
+    "folio_count_by_hand": {
+      "1": 113,
+      "2": 46,
+      "3": 33,
+      "4": 27,
+      "5": 7,
+      "@": 1
+    },
+    "section_x_currier_language": {
+      "astronomical": {
+        "A": 0,
+        "B": 0,
+        "unknown": 8
+      },
+      "biological": {
+        "A": 0,
+        "B": 19,
+        "unknown": 0
+      },
+      "cosmological": {
+        "A": 0,
+        "B": 4,
+        "unknown": 7
+      },
+      "herbal": {
+        "A": 95,
+        "B": 32,
+        "unknown": 2
+      },
+      "marginal_stars": {
+        "A": 2,
+        "B": 23,
+        "unknown": 0
+      },
+      "pharmaceutical": {
+        "A": 16,
+        "B": 0,
+        "unknown": 0
+      },
+      "text_only": {
+        "A": 1,
+        "B": 5,
+        "unknown": 1
+      },
+      "zodiac": {
+        "A": 0,
+        "B": 0,
+        "unknown": 12
+      }
+    },
+    "hand_x_currier_language": {
+      "1": {
+        "A": 112,
+        "B": 0,
+        "unknown": 1
+      },
+      "2": {
+        "A": 0,
+        "B": 46,
+        "unknown": 0
+      },
+      "3": {
+        "A": 2,
+        "B": 28,
+        "unknown": 3
+      },
+      "4": {
+        "A": 0,
+        "B": 1,
+        "unknown": 26
+      },
+      "5": {
+        "A": 0,
+        "B": 7,
+        "unknown": 0
+      },
+      "@": {
+        "A": 0,
+        "B": 1,
+        "unknown": 0
+      }
+    },
+    "section_x_hand": {
+      "astronomical": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 8,
+        "5": 0,
+        "@": 0
+      },
+      "biological": {
+        "1": 0,
+        "2": 19,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "@": 0
+      },
+      "cosmological": {
+        "1": 1,
+        "2": 3,
+        "3": 0,
+        "4": 7,
+        "5": 0,
+        "@": 0
+      },
+      "herbal": {
+        "1": 95,
+        "2": 20,
+        "3": 8,
+        "4": 0,
+        "5": 6,
+        "@": 0
+      },
+      "marginal_stars": {
+        "1": 0,
+        "2": 0,
+        "3": 24,
+        "4": 0,
+        "5": 0,
+        "@": 1
+      },
+      "pharmaceutical": {
+        "1": 16,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "@": 0
+      },
+      "text_only": {
+        "1": 1,
+        "2": 4,
+        "3": 1,
+        "4": 0,
+        "5": 1,
+        "@": 0
+      },
+      "zodiac": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 12,
+        "5": 0,
+        "@": 0
+      }
+    }
+  }
+}

@@ -11,10 +11,50 @@ from voynich_research.folio_image_metadata import (
 
 
 PILOT = Path("experiments/EXP-001/folio_image_metadata.json")
+FULL = Path("experiments/EXP-001/full_folio_image_metadata.json")
+VISUAL_REVIEW_EXAMPLES = Path("experiments/EXP-001/visual_review_template.csv")
 
 
 def test_pilot_validates() -> None:
     assert validate_folio_image_metadata(PILOT) == {"valid": True, "record_count": 12, "errors": []}
+
+
+def test_full_folio_metadata_validates() -> None:
+    assert validate_folio_image_metadata(FULL) == {"valid": True, "record_count": 227, "errors": []}
+
+
+def test_full_folio_metadata_preserves_unreviewed_image_uncertainty() -> None:
+    records = load_folio_image_metadata(FULL)
+    assert len(records) == 227
+    assert all(record["has_image"] is None for record in records)
+    assert all(record["annotation_status"] != "reviewed" for record in records)
+    assert all("not independently verified" in record["section"]["notes"] for record in records)
+
+
+def test_visual_review_examples_validate_and_are_marked_examples() -> None:
+    assert validate_folio_image_metadata(VISUAL_REVIEW_EXAMPLES) == {
+        "valid": True,
+        "record_count": 3,
+        "errors": [],
+    }
+    records = load_folio_image_metadata(VISUAL_REVIEW_EXAMPLES)
+    assert all(record["annotation_status"] == "reviewed" for record in records)
+    assert all("EXAMPLE ONLY" in record["notes"] for record in records)
+    assert all(
+        entry["confidence"] is not None
+        for record in records
+        for entry in record["uncertainty"].values()
+    )
+
+
+def test_reviewed_record_rejects_null_confidence(tmp_path: Path) -> None:
+    record = load_folio_image_metadata(VISUAL_REVIEW_EXAMPLES)[0]
+    record["uncertainty"]["object_types"]["confidence"] = None
+    path = tmp_path / "reviewed-with-null-confidence.json"
+    path.write_text(json.dumps({"records": [record]}), encoding="utf-8")
+    result = validate_folio_image_metadata(path)
+    assert not result["valid"]
+    assert any("reviewed record has unknown confidence for object_types" in error for error in result["errors"])
 
 
 def test_analysis_is_provisional_and_has_required_tables() -> None:

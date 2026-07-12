@@ -5,3 +5,4 @@ __pycache__/
 .venv/
 .DS_Store
 data/raw/Voinich_Manuscript.pdf
+data/derived/pilot_botanical_alignment/*.png

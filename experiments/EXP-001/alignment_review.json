@@ -1,0 +1,149 @@
+{
+  "schema_version": "0.1.0",
+  "experiment_id": "EXP-001",
+  "review_date": "2026-07-12",
+  "review_scope": "Folio/image/transcription alignment audit for the 12 existing EXP-001 pilot records; no illustration identification or semantic inference.",
+  "evidence": {
+    "image_catalog_source": "SRC-002",
+    "image_catalog_status": "lead_not_directly_verified",
+    "local_pdf_path": "data/raw/Voinich_Manuscript.pdf",
+    "local_pdf_sha256": "b90d18f2ea08427e1a6fb10b0eec571786e2e44914c5be8cb9f93efec9f14abc",
+    "local_pdf_provenance_limitation": "The PDF is not registered as a versioned derivative of SRC-002; its origin, rights, access date, and relationship to the current Yale images remain unverified.",
+    "render_manifest": "data/derived/pilot_botanical_alignment/manifest.json",
+    "render_manifest_limitation": "Manifest PDF-to-folio matches were reused as local alignment evidence. Except for f1r and f1v among these 12 records, visual regions are marked unreviewed; Yale image identifiers are null for all matched entries.",
+    "transcription_source": "SRC-004",
+    "transcription_path": "data/raw/ZL3b-n.txt",
+    "transcription_sha256_verified": "25920f0ff8f103f5a944f75533a0008e8e5458a1ac978669b3c9535a794af470",
+    "label_rule": "Section, Currier, and hand values are imported respectively from IVTFF page variables $I, $L, and $H in SRC-004. Verification here confirms faithful local transcription lookup, not independent truth of those analytical labels.",
+    "pdf_page_index_rule": "Zero-based index from the committed render manifest; null means the panel locator is absent from that manifest."
+  },
+  "summary": {
+    "record_count": 12,
+    "local_pdf_manifest_matches": 11,
+    "yale_image_locators_verified": 0,
+    "transcription_locators_verified": 12,
+    "records_blocked_on_panel_alignment": 1
+  },
+  "records": [
+    {
+      "folio": "f1r",
+      "side": "recto",
+      "reviewed_status": "partially_verified",
+      "image_locator_status": "local_pdf_manifest_match; PDF page index 3; derived PNG data/derived/pilot_botanical_alignment/f1r.png; Yale folio locator and Yale image ID unverified",
+      "transcription_locator_status": "verified: data/raw/ZL3b-n.txt#f1r; page header has $I=T $L=A $H=1",
+      "folio_identity_confidence": 0.8,
+      "problems": ["SRC-002 locator is generic and pending verification", "Manifest marks the reviewed main illustration region uncertain", "Local PDF derivative chain is unregistered"],
+      "next_action": "Resolve the exact Yale f1r image/IIIF locator and identifier, then compare it with PDF page index 3 and record checksums."
+    },
+    {
+      "folio": "f1v",
+      "side": "verso",
+      "reviewed_status": "partially_verified",
+      "image_locator_status": "local_pdf_manifest_match; PDF page index 4; derived PNG data/derived/pilot_botanical_alignment/f1v.png; Yale folio locator and Yale image ID unverified",
+      "transcription_locator_status": "verified: data/raw/ZL3b-n.txt#f1v; page header has $I=H $L=A $H=1",
+      "folio_identity_confidence": 0.85,
+      "problems": ["SRC-002 locator is generic and pending verification", "Local PDF derivative chain is unregistered"],
+      "next_action": "Resolve the exact Yale f1v image/IIIF locator and identifier, then compare it with PDF page index 4 and record checksums."
+    },
+    {
+      "folio": "f42r",
+      "side": "recto",
+      "reviewed_status": "partially_verified",
+      "image_locator_status": "local_pdf_manifest_match; PDF page index 83; derived PNG data/derived/pilot_botanical_alignment/f42r.png; Yale folio locator and Yale image ID unverified",
+      "transcription_locator_status": "verified: data/raw/ZL3b-n.txt#f42r; page header has $I=H $L=A $H=1",
+      "folio_identity_confidence": 0.7,
+      "problems": ["SRC-002 locator is generic and pending verification", "Manifest visual-region entry is unreviewed", "Local PDF derivative chain is unregistered"],
+      "next_action": "Resolve and visually compare the exact Yale f42r image with PDF page index 83."
+    },
+    {
+      "folio": "f58r",
+      "side": "recto",
+      "reviewed_status": "partially_verified",
+      "image_locator_status": "local_pdf_manifest_match; PDF page index 115; derived PNG data/derived/pilot_botanical_alignment/f58r.png; Yale folio locator and Yale image ID unverified",
+      "transcription_locator_status": "verified: data/raw/ZL3b-n.txt#f58r; page header has $I=S $L=A $H=3",
+      "folio_identity_confidence": 0.7,
+      "problems": ["SRC-002 locator is generic and pending verification", "Manifest visual-region entry is unreviewed", "Local PDF derivative chain is unregistered"],
+      "next_action": "Resolve and visually compare the exact Yale f58r image with PDF page index 115."
+    },
+    {
+      "folio": "f88r",
+      "side": "recto",
+      "reviewed_status": "partially_verified",
+      "image_locator_status": "local_pdf_manifest_match; PDF page index 161; derived PNG data/derived/pilot_botanical_alignment/f88r.png; Yale folio locator and Yale image ID unverified",
+      "transcription_locator_status": "verified: data/raw/ZL3b-n.txt#f88r; page header has $I=P $L=A $H=1",
+      "folio_identity_confidence": 0.7,
+      "problems": ["SRC-002 locator is generic and pending verification", "Manifest visual-region entry is unreviewed", "Local PDF derivative chain is unregistered"],
+      "next_action": "Resolve and visually compare the exact Yale f88r image with PDF page index 161."
+    },
+    {
+      "folio": "f99r",
+      "side": "recto",
+      "reviewed_status": "partially_verified",
+      "image_locator_status": "local_pdf_manifest_match; PDF page index 175; derived PNG data/derived/pilot_botanical_alignment/f99r.png; Yale folio locator and Yale image ID unverified",
+      "transcription_locator_status": "verified: data/raw/ZL3b-n.txt#f99r; page header has $I=P $L=A $H=1",
+      "folio_identity_confidence": 0.7,
+      "problems": ["SRC-002 locator is generic and pending verification", "Manifest visual-region entry is unreviewed", "Local PDF derivative chain is unregistered"],
+      "next_action": "Resolve and visually compare the exact Yale f99r image with PDF page index 175."
+    },
+    {
+      "folio": "f26r",
+      "side": "recto",
+      "reviewed_status": "partially_verified",
+      "image_locator_status": "local_pdf_manifest_match; PDF page index 51; derived PNG data/derived/pilot_botanical_alignment/f26r.png; Yale folio locator and Yale image ID unverified",
+      "transcription_locator_status": "verified: data/raw/ZL3b-n.txt#f26r; page header has $I=H $L=B $H=2",
+      "folio_identity_confidence": 0.7,
+      "problems": ["SRC-002 locator is generic and pending verification", "Manifest visual-region entry is unreviewed", "Local PDF derivative chain is unregistered"],
+      "next_action": "Resolve and visually compare the exact Yale f26r image with PDF page index 51."
+    },
+    {
+      "folio": "f66r",
+      "side": "recto",
+      "reviewed_status": "partially_verified",
+      "image_locator_status": "local_pdf_manifest_match; PDF page index 119; derived PNG data/derived/pilot_botanical_alignment/f66r.png; Yale folio locator and Yale image ID unverified",
+      "transcription_locator_status": "verified: data/raw/ZL3b-n.txt#f66r; page header has $I=T $L=B $H=5",
+      "folio_identity_confidence": 0.7,
+      "problems": ["SRC-002 locator is generic and pending verification", "Manifest visual-region entry is unreviewed", "Local PDF derivative chain is unregistered"],
+      "next_action": "Resolve and visually compare the exact Yale f66r image with PDF page index 119."
+    },
+    {
+      "folio": "f75r",
+      "side": "recto",
+      "reviewed_status": "partially_verified",
+      "image_locator_status": "local_pdf_manifest_match; PDF page index 135; derived PNG data/derived/pilot_botanical_alignment/f75r.png; Yale folio locator and Yale image ID unverified",
+      "transcription_locator_status": "verified: data/raw/ZL3b-n.txt#f75r; page header has $I=B $L=B $H=2",
+      "folio_identity_confidence": 0.7,
+      "problems": ["SRC-002 locator is generic and pending verification", "Manifest visual-region entry is unreviewed", "Local PDF derivative chain is unregistered"],
+      "next_action": "Resolve and visually compare the exact Yale f75r image with PDF page index 135."
+    },
+    {
+      "folio": "f85r2",
+      "side": "recto",
+      "reviewed_status": "blocked_pending_image_alignment",
+      "image_locator_status": "no local render-manifest match; PDF page index unavailable; Yale panel locator and Yale image ID unverified",
+      "transcription_locator_status": "verified: data/raw/ZL3b-n.txt#f85r2; page header has $I=C $L=B $H=2",
+      "folio_identity_confidence": 0.4,
+      "problems": ["Panel-style folio is absent from the local render manifest", "No PDF page index or derived PNG is recorded", "SRC-002 locator is generic and pending verification", "Recto side alone does not resolve panel geometry"],
+      "next_action": "Use Yale's exact image/IIIF structure and a foldout/panel concordance to map f85r2 before assigning a PDF page index."
+    },
+    {
+      "folio": "f94r",
+      "side": "recto",
+      "reviewed_status": "partially_verified",
+      "image_locator_status": "local_pdf_manifest_match; PDF page index 169; derived PNG data/derived/pilot_botanical_alignment/f94r.png; Yale folio locator and Yale image ID unverified",
+      "transcription_locator_status": "verified: data/raw/ZL3b-n.txt#f94r; page header has $I=H $L=B $H=3",
+      "folio_identity_confidence": 0.7,
+      "problems": ["SRC-002 locator is generic and pending verification", "Manifest visual-region entry is unreviewed", "Local PDF derivative chain is unregistered"],
+      "next_action": "Resolve and visually compare the exact Yale f94r image with PDF page index 169."
+    },
+    {
+      "folio": "f103r",
+      "side": "recto",
+      "reviewed_status": "partially_verified",
+      "image_locator_status": "local_pdf_manifest_match; PDF page index 183; derived PNG data/derived/pilot_botanical_alignment/f103r.png; Yale folio locator and Yale image ID unverified",
+      "transcription_locator_status": "verified: data/raw/ZL3b-n.txt#f103r; page header has $I=S $L=B $H=3",
+      "folio_identity_confidence": 0.7,
+      "problems": ["SRC-002 locator is generic and pending verification", "Manifest visual-region entry is unreviewed", "Local PDF derivative chain is unregistered"],
+      "next_action": "Resolve and visually compare the exact Yale f103r image with PDF page index 183."
+    }
+  ]
+}
