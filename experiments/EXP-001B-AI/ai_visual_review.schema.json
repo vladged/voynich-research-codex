@@ -43,7 +43,7 @@
       "type": "string",
       "enum": ["plant_like", "root_like", "leaf_like", "flower_like", "container_like", "star_like", "circular_diagram", "human_figure_like", "tube_like", "text_only", "unknown"]
     },
-    "classes": {"type": "array", "items": {"$ref": "#/$defs/class"}, "uniqueItems": true},
+    "classes": {"type": "array", "items": {"$ref": "#/$defs/class"}},
     "confidence": {"type": "number", "minimum": 0, "maximum": 1}
   }
 }

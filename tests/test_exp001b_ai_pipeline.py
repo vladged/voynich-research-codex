@@ -64,6 +64,12 @@ def test_invalid_classes_and_text_only_combination_are_rejected() -> None:
     assert any("text_only cannot be combined" in error for error in errors)
 
 
+def test_duplicate_classes_are_rejected_by_local_audit() -> None:
+    invalid = valid_record()
+    invalid["illustration_class"] = ["text_only", "text_only"]
+    assert any("illustration_class values must be unique" in error for error in audit_record(invalid, SCHEMA))
+
+
 def test_reviewed_rows_require_counts_and_confidence_values() -> None:
     invalid = valid_record()
     invalid["label_count"] = None

@@ -108,6 +108,10 @@ def audit_record(record: dict[str, Any], schema: dict[str, Any]) -> list[str]:
     invalid = sorted((set(assigned) | set(objects)) - ALLOWED_CLASSES)
     if invalid:
         errors.append("non-allowed classes: " + ", ".join(invalid))
+    if len(assigned) != len(set(assigned)):
+        errors.append("illustration_class values must be unique")
+    if len(objects) != len(set(objects)):
+        errors.append("object_types values must be unique")
     if "text_only" in assigned and len(assigned) > 1:
         errors.append("text_only cannot be combined with another illustration class")
     if record.get("review_status") == "reviewed":

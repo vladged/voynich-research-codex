@@ -1,6 +1,14 @@
 {
-  "valid": true,
-  "record_count": 0,
-  "invalid_record_count": 0,
-  "row_errors": {}
+  "valid": false,
+  "record_count": 1,
+  "invalid_record_count": 1,
+  "row_errors": {
+    "R025": [
+      "prohibited plant_identification wording matched: \\b[A-Z][a-z]{2,}\\s+[a-z]{2,}\\b",
+      "high confidence above 0.9 with non-empty ambiguity notes: folio_identity_confidence",
+      "high confidence above 0.9 with non-empty ambiguity notes: image_source_confidence",
+      "high confidence above 0.9 with non-empty ambiguity notes: illustration_class_confidence",
+      "high confidence above 0.9 with non-empty ambiguity notes: object_types_confidence"
+    ]
+  }
 }

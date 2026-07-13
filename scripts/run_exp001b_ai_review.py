@@ -82,15 +82,21 @@ def main() -> int:
     parser.add_argument("--review-id")
     parser.add_argument("--herbal-only", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
-    parser.add_argument("--model", default="gpt-5.4-mini")
+    parser.add_argument("--model", required=True)
+    parser.add_argument("--skip-existing", action="store_true", help="Skip review IDs already present in the normalized output.")
     args = parser.parse_args()
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be positive")
     if not (args.limit is not None or args.review_id or args.herbal_only):
         parser.error("refusing full review: explicitly pass --limit, --review-id, or --herbal-only")
     rows = select_rows(load_blinded_rows(), review_id=args.review_id, herbal_only=args.herbal_only, limit=args.limit)
+    if args.skip_existing and OUTPUT.exists():
+        with OUTPUT.open(encoding="utf-8-sig", newline="") as handle:
+            existing = {row["review_id"] for row in csv.DictReader(handle)}
+        rows = [row for row in rows if row["review_id"] not in existing]
     if not rows:
-        raise SystemExit("no queued rows match the requested subset")
+        print(json.dumps({"completed": 0, "skipped_existing": True, "message": "no unreviewed rows match the requested subset"}))
+        return 0
     if args.dry_run:
         print(json.dumps({"dry_run": True, "model": args.model, "selected_review_ids": [row["review_id"] for row in rows]}))
         return 0

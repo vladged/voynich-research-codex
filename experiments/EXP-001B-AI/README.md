@@ -6,28 +6,29 @@ The pipeline never merges into canonical `experiments/EXP-001B/visual_annotation
 
 ## Setup
 
-Install the pinned project requirements, then set the local module path and API key:
+Install the pinned project requirements and set the local module path:
 
 ```powershell
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 $env:PYTHONPATH='src;.'
-$env:OPENAI_API_KEY='your-api-key'
 ```
 
-Choose a vision-capable model that supports Responses API image inputs and Structured Outputs. The scripts default to `gpt-5.4-mini`, but `--model` remains explicit in the documented commands so each run records its model.
+This project expects `OPENAI_API_KEY` to already be available in the shell environment. On this machine, the user has it configured as a Windows environment variable. Do not commit or print the key.
+
+Pass the model explicitly with `--model`. Use a current vision-capable OpenAI model available to your API account. In the examples below, `GPT 5.6 Sol` is a human-readable placeholder; replace it with the exact API model identifier available to the account.
 
 ## Run only the 12 herbal rows first
 
 Always preview the selected IDs without an API call:
 
 ```powershell
-.venv\Scripts\python.exe scripts\run_exp001b_ai_review.py --herbal-only --dry-run --model gpt-5.4-mini
+.venv\Scripts\python.exe scripts\run_exp001b_ai_review.py --herbal-only --dry-run --model "GPT 5.6 Sol"
 ```
 
 Then run the bounded herbal review:
 
 ```powershell
-.venv\Scripts\python.exe scripts\run_exp001b_ai_review.py --herbal-only --model gpt-5.4-mini
+.venv\Scripts\python.exe scripts\run_exp001b_ai_review.py --herbal-only --model "GPT 5.6 Sol"
 ```
 
 The reviewer script refuses an unbounded invocation. Use `--review-id R001` for one row or `--limit 1` for a smoke test. It fails before sending requests when `OPENAI_API_KEY` is missing. It sends each local PNG as a base64 data URL and sends no Currier, section, hand, quire, transcription text, or prior classification.
@@ -36,7 +37,7 @@ The reviewer script refuses an unbounded invocation. Use `--review-id R001` for 
 
 ```powershell
 .venv\Scripts\python.exe scripts\audit_exp001b_ai_reviews.py
-.venv\Scripts\python.exe scripts\run_exp001b_ai_skeptic.py --herbal-only --model gpt-5.4-mini
+.venv\Scripts\python.exe scripts\run_exp001b_ai_skeptic.py --herbal-only --model "GPT 5.6 Sol"
 .venv\Scripts\python.exe scripts\reconcile_exp001b_ai_reviews.py
 .venv\Scripts\python.exe -m pytest -q
 ```

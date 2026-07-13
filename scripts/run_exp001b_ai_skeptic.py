@@ -57,7 +57,8 @@ def main() -> int:
     parser.add_argument("--review-id")
     parser.add_argument("--herbal-only", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
-    parser.add_argument("--model", default="gpt-5.4-mini")
+    parser.add_argument("--model", required=True)
+    parser.add_argument("--skip-existing", action="store_true", help="Skip review IDs already present in skeptic output.")
     args = parser.parse_args()
     if not (args.limit is not None or args.review_id or args.herbal_only):
         parser.error("refusing full skeptic pass: explicitly pass --limit, --review-id, or --herbal-only")
@@ -70,11 +71,16 @@ def main() -> int:
         reviews = [row for row in reviews if row["review_id"] in ids]
     if args.limit is not None:
         reviews = reviews[:args.limit]
+    if args.skip_existing and OUTPUT.exists():
+        with OUTPUT.open(encoding="utf-8-sig", newline="") as handle:
+            completed_ids = {row["review_id"] for row in csv.DictReader(handle)}
+        reviews = [row for row in reviews if row["review_id"] not in completed_ids]
     if args.dry_run:
         print(json.dumps({"dry_run": True, "selected_review_ids": [row["review_id"] for row in reviews]}))
         return 0
     if not reviews:
-        raise SystemExit("no AI reviews match the requested subset")
+        print(json.dumps({"completed": 0, "skipped_existing": True, "message": "no unreconciled AI reviews match the requested subset"}))
+        return 0
     if not os.environ.get("OPENAI_API_KEY"):
         raise SystemExit("OPENAI_API_KEY is missing; no API requests were sent")
     try:
